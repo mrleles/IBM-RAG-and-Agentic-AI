@@ -108,3 +108,7 @@ import requests
 
 actual_list = ast.literal_eval(user_review_data[0]['images'])
 image_content = requests.get(actual_list[0])
+with open("review_image_placeholder.jpg", 'wb') as temp_image:
+    temp_image.write(image_content.content)
+
+Image.open("review_image_placeholder.jpg")
