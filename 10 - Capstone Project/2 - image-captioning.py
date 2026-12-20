@@ -112,3 +112,14 @@ with open("review_image_placeholder.jpg", 'wb') as temp_image:
     temp_image.write(image_content.content)
 
 Image.open("review_image_placeholder.jpg")
+
+# Prompt template: caption the images with the context of the reviews
+def review_context_image_caption_prompt_template(reviews):
+    review_context_image_caption_system_msg = "You are a culinary expert that takes user review text as input and uses it as contextual information when describing a food image."
+    review_context_image_caption_prompt_txt = f"Describe the image. Use the following reviews as a base: {reviews}"
+
+    return review_context_image_caption_system_msg, review_context_image_caption_prompt_txt
+
+system_msg, prompt_txt = review_context_image_caption_prompt_template(user_review_data[0]['text'])
+
+response = vision_llm(system_msg, prompt_txt, path)
